@@ -10,7 +10,7 @@ function SkillsSection() {
           <div className="skill-items">
             <div className="skill-item">
               <i className="fab fa-html5"></i>
-              <span>HTML5 & Semantic Markup</span>
+              <span>HTML5</span>
               <div className="skill-level">
                 <div className="skill-progress" style={{ width: '100%' }}></div>
               </div>
@@ -24,14 +24,7 @@ function SkillsSection() {
             </div>
             <div className="skill-item">
               <i className="fab fa-js"></i>
-              <span>JavaScript & ES6+</span>
-              <div className="skill-level">
-                <div className="skill-progress" style={{ width: '100%' }}></div>
-              </div>
-            </div>
-            <div className="skill-item">
-              <i className="fab fa-python"></i>
-              <span>Python Programming</span>
+              <span>JavaScript</span>
               <div className="skill-level">
                 <div className="skill-progress" style={{ width: '100%' }}></div>
               </div>
@@ -51,20 +44,6 @@ function SkillsSection() {
             <div className="skill-item">
               <i className="fas fa-palette"></i>
               <span>UI/UX Principles</span>
-              <div className="skill-level">
-                <div className="skill-progress" style={{ width: '100%' }}></div>
-              </div>
-            </div>
-            <div className="skill-item">
-              <i className="fas fa-code-branch"></i>
-              <span>Version Control (Git)</span>
-              <div className="skill-level">
-                <div className="skill-progress" style={{ width: '100%' }}></div>
-              </div>
-            </div>
-            <div className="skill-item">
-              <i className="fas fa-tachometer-alt"></i>
-              <span>Performance Optimization</span>
               <div className="skill-level">
                 <div className="skill-progress" style={{ width: '100%' }}></div>
               </div>

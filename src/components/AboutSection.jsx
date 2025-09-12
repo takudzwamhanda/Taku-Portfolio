@@ -6,20 +6,37 @@ function AboutSection() {
       <h2>About Me</h2>
       <div className="about-content">
         <div className="about-text">
-          <p>I love design and software development, and I am also a chess player. I went to Seke 1 High from 2016 to 2019, did motor maintenance in 2020, and am currently studying software development at <a href="https://uncommon.org/" target="_blank" className="uncommon-link">Uncommon.org</a>.</p>
-          <p>I am still in school and gaining experience, with a goal to become a professional developer and make a name for myself in the field.</p>
+          <p>I am passionate about design and software development, currently studying software development at <a href="https://uncommon.org/" target="_blank" className="uncommon-link">Uncommon.org</a>. My journey in tech began with a fascination for creating digital solutions that solve real-world problems.</p>
+          
+          <p>I specialize in front-end development with a strong focus on user experience and modern design principles. I enjoy building responsive websites and interactive applications that not only look great but also provide seamless user experiences across all devices.</p>
+          
+          <p>My technical skills span across HTML, CSS, JavaScript, React, and various design tools. I'm constantly learning new technologies and frameworks to stay current with industry trends and best practices.</p>
+          
+          <p>I am actively building my experience in the field, with a goal to become a professional developer and make a name for myself in software development and design. I'm particularly interested in contributing to innovative projects that make a positive impact on users' lives.</p>
           <div className="about-details">
             <div className="detail">
               <i className="fas fa-graduation-cap"></i>
               <span>Software Development Student at <a href="https://uncommon.org/" target="_blank" className="uncommon-link">Uncommon.org</a></span>
             </div>
             <div className="detail">
+              <i className="fas fa-code"></i>
+              <span>Front-end Developer & UI/UX Designer</span>
+            </div>
+            <div className="detail">
+              <i className="fas fa-tools"></i>
+              <span>HTML, CSS, JavaScript, React</span>
+            </div>
+            <div className="detail">
               <i className="fas fa-briefcase"></i>
-              <span>Currently building experience</span>
+              <span>Building portfolio projects & gaining experience</span>
+            </div>
+            <div className="detail">
+              <i className="fas fa-lightbulb"></i>
+              <span>Passionate about innovative digital solutions</span>
             </div>
             <div className="detail">
               <i className="fas fa-map-marker-alt"></i>
-              <span>Based in Mbare</span>
+              <span>Based in Mbare, Zimbabwe</span>
             </div>
           </div>
         </div>

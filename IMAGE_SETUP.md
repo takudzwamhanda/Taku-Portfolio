@@ -7,7 +7,7 @@ Your portfolio is now set up with your actual images! Here's what you have:
 ### ✅ **Images Already Added:**
 
 #### Profile Picture
-- **File**: `public/images/my pic/my pic.jpg`
+- **File**: `public/images/my pic/my pic.jpeg`
 - **Status**: ✅ Loaded and displayed in Hero section
 
 #### Project Screenshots
@@ -33,7 +33,7 @@ Your portfolio is now set up with your actual images! Here's what you have:
 public/
 ├── images/
 │   ├── my pic/
-│   │   └── my pic.jpg ✅
+│   │   └── my pic.jpeg ✅
 │   ├── projects/
 │   │   ├── audi/
 │   │   │   ├── audi1.png ✅
