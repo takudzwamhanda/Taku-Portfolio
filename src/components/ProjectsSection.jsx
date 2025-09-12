@@ -51,7 +51,7 @@ function ProjectsSection() {
     {
       id: 1,
       title: "PS-Finder",
-      description: "A modern web application for finding and discovering PlayStation games and content.",
+      description: "A modern web application for finding and discovering free parking spots in the CBD.",
       image: "/images/projects/PS-Finder/1.png",
       liveDemo: "https://ps-finder.vercel.app/",
       sourceCode: "https://github.com/takudzwamhanda/PSFinder",

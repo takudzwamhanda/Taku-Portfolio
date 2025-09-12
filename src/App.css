@@ -622,8 +622,8 @@ body.dark-theme section h2 {
 /* Scroll Indicator */
 .scroll-indicator {
   position: absolute;
-  bottom: 80px;
-  left: 50%;
+  bottom: 60px;
+  left: calc(50% - 10px);
   transform: translateX(-50%);
   display: flex;
   flex-direction: column;
@@ -2727,6 +2727,15 @@ body.dark-theme .footer {
     padding: 1rem 0 3rem 0;
   }
   
+  .scroll-indicator {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    margin-top: 2rem;
+    margin-left: -10px;
+  }
+  
   .about {
     padding: 4rem 0 3rem 0;
     margin-top: 1rem;
@@ -3159,6 +3168,24 @@ body.dark-theme .footer {
   .theme-toggle {
     min-height: 44px;
     min-width: 44px;
+  }
+  
+  .scroll-indicator {
+    position: relative;
+    bottom: auto;
+    left: auto;
+    transform: none;
+    margin-top: 1.5rem;
+    margin-left: -10px;
+  }
+  
+  .scroll-arrow {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .scroll-text {
+    font-size: 10px;
   }
 }
 
