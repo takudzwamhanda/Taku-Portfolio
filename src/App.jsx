@@ -13,6 +13,9 @@ import MarketingSection from './components/MarketingSection'
 import ContactSection from './components/ContactSection'
 import Footer from './components/Footer'
 import LoadingAnimation from './components/LoadingAnimation'
+import BackToTop from './components/BackToTop'
+import Breadcrumbs from './components/Breadcrumbs'
+import KeyboardShortcuts from './components/KeyboardShortcuts'
 
 function App() {
   const [darkMode, setDarkMode] = useState(false)
@@ -33,6 +36,7 @@ function App() {
   return (
     <div className={`App ${darkMode ? 'dark' : 'light'}`}>
       <Header darkMode={darkMode} setDarkMode={setDarkMode} />
+      <Breadcrumbs />
       <main>
         <HeroSection />
         <StatsSection />
@@ -46,6 +50,8 @@ function App() {
         <ContactSection />
       </main>
       <Footer />
+      <BackToTop />
+      <KeyboardShortcuts />
     </div>
   )
 }

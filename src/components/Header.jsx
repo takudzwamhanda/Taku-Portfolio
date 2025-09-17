@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import ThemeToggle from './ThemeToggle';
 
 function Header({ darkMode, setDarkMode }) {
@@ -11,6 +11,41 @@ function Header({ darkMode, setDarkMode }) {
   const closeMobileMenu = () => {
     setMobileMenuOpen(false);
   };
+
+  // Keyboard navigation support
+  useEffect(() => {
+    const handleKeyDown = (event) => {
+      // Close mobile menu with Escape key
+      if (event.key === 'Escape' && mobileMenuOpen) {
+        setMobileMenuOpen(false);
+      }
+      
+      // Navigate with number keys (1-9)
+      const numberKeys = ['1', '2', '3', '4', '5', '6', '7', '8', '9'];
+      if (numberKeys.includes(event.key) && !event.ctrlKey && !event.altKey) {
+        const sections = [
+          '#hero', '#about', '#skills-showcase', '#projects', 
+          '#timeline', '#certificates', '#marketing', '#contact'
+        ];
+        const index = parseInt(event.key) - 1;
+        if (sections[index]) {
+          const element = document.querySelector(sections[index]);
+          if (element) {
+            element.scrollIntoView({ behavior: 'smooth' });
+            setMobileMenuOpen(false);
+          }
+        }
+      }
+      
+      // Toggle theme with 't' key
+      if (event.key === 't' && !event.ctrlKey && !event.altKey) {
+        setDarkMode(!darkMode);
+      }
+    };
+
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [mobileMenuOpen, darkMode, setDarkMode]);
 
   return (
     <header className="header">
