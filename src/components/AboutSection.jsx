@@ -1,4 +1,5 @@
 import React from 'react';
+import cvFile from '../my cv/Takudzwa Mhanda.pdf';
 
 function AboutSection() {
   return (
@@ -39,6 +40,24 @@ function AboutSection() {
               <span>Based in Mbare, Zimbabwe</span>
             </div>
           </div>
+        </div>
+        <div className="cv-actions">
+          <a href={cvFile} target="_blank" rel="noopener noreferrer" className="cta-button primary">
+            View CV
+            <span className="btn-orbit" aria-hidden="true">
+              <i className="fas fa-code oi a1"></i>
+              <i className="fas fa-terminal oi a2"></i>
+              <i className="fas fa-laptop-code oi a3"></i>
+            </span>
+          </a>
+          <a href={cvFile} download className="cta-button secondary">
+            Download CV
+            <span className="btn-orbit" aria-hidden="true">
+              <i className="fas fa-brain oi b1"></i>
+              <i className="fas fa-code oi b2"></i>
+              <i className="fas fa-microchip oi b3"></i>
+            </span>
+          </a>
         </div>
       </div>
     </section>

@@ -908,6 +908,212 @@ body.dark-theme section h2 {
   transform: translateY(-2px);
 }
 
+/* Light theme: ensure secondary buttons are clearly visible */
+.App.light .cta-button.secondary {
+  color: #4a56c9; /* brand-ish but darker for contrast */
+  border-color: #667eea;
+  background: rgba(102, 126, 234, 0.12);
+}
+
+.App.light .cta-button.secondary:hover,
+.App.light .cta-button.secondary:focus-visible {
+  background: #667eea;
+  color: #ffffff;
+  box-shadow: 0 8px 22px rgba(102, 126, 234, 0.35);
+}
+
+.App.light .cv-actions .cta-button {
+  box-shadow: 0 6px 22px rgba(102, 126, 234, 0.28);
+}
+
+/* CV Actions (About section) */
+.cv-actions {
+  display: flex;
+  gap: 1rem;
+  margin-top: 1.5rem;
+  flex-wrap: wrap;
+  position: relative;
+}
+
+/* Make CV buttons stand out with entrance + pulse animations */
+.cv-actions .cta-button {
+  position: relative;
+  isolation: isolate;
+  animation: cvButtonPop 800ms cubic-bezier(0.175, 0.885, 0.32, 1.275) both;
+  box-shadow: 0 6px 22px rgba(102, 126, 234, 0.35);
+  overflow: hidden; /* for sheen and ripple */
+}
+
+.cv-actions .cta-button::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 60px;
+  background: radial-gradient(closest-side, rgba(118, 75, 162, 0.35), transparent 70%);
+  z-index: -1;
+  opacity: 0.0;
+  transform: scale(0.96);
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+/* Sheen sweep on hover */
+.cv-actions .cta-button::before {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: -30%;
+  width: 40%;
+  height: 300%;
+  transform: rotate(20deg) translateX(-120%);
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.45) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+}
+
+.cv-actions .cta-button:hover::before,
+.cv-actions .cta-button:focus-visible::before {
+  animation: cvSheenSweep 900ms ease forwards;
+}
+
+/* Gentle ongoing pulse to draw the eye */
+.cv-actions .cta-button.primary {
+  animation-name: cvButtonPop, cvGentlePulse;
+  animation-duration: 800ms, 2600ms;
+  animation-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275), ease-in-out;
+  animation-iteration-count: 1, infinite;
+}
+
+/* Stagger second button slightly */
+.cv-actions .cta-button:nth-child(1) { animation-delay: 0ms, 0ms; }
+.cv-actions .cta-button:nth-child(2) { animation-delay: 120ms, 300ms; }
+
+/* Hover/focus: brighter glow and slight lift */
+.cv-actions .cta-button:hover,
+.cv-actions .cta-button:focus-visible {
+  box-shadow: 0 10px 28px rgba(102, 126, 234, 0.55), 0 0 0 4px rgba(102, 126, 234, 0.15);
+  transform: translateY(-3px);
+}
+
+.cv-actions .cta-button:hover::after,
+.cv-actions .cta-button:focus-visible::after {
+  opacity: 1;
+  transform: scale(1);
+}
+
+@keyframes cvButtonPop {
+  0% { opacity: 0; transform: translateY(8px) scale(0.95); }
+  60% { opacity: 1; transform: translateY(-2px) scale(1.03); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+@keyframes cvGentlePulse {
+  0%, 100% { filter: drop-shadow(0 0 0 rgba(102, 126, 234, 0)); }
+  50% { filter: drop-shadow(0 0 12px rgba(118, 75, 162, 0.45)); }
+}
+
+@keyframes cvSheenSweep {
+  0% { transform: rotate(20deg) translateX(-130%); opacity: 0; }
+  10% { opacity: 1; }
+  100% { transform: rotate(20deg) translateX(250%); opacity: 0; }
+}
+
+/* Idle micro-float to keep attention */
+.cv-actions .cta-button { animation-name: cvButtonPop, cvGentlePulse, cvFloat; animation-duration: 800ms, 2600ms, 6s; animation-iteration-count: 1, infinite, infinite; animation-timing-function: cubic-bezier(0.175,0.885,0.32,1.275), ease-in-out, ease-in-out; }
+.cv-actions .cta-button:nth-child(1) { animation-delay: 0ms, 0ms, 0s; }
+.cv-actions .cta-button:nth-child(2) { animation-delay: 120ms, 300ms, 1.2s; }
+
+@keyframes cvFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+
+/* Click ripple effect using background */
+.cv-actions .cta-button:active {
+  background-image: radial-gradient(circle at var(--x,50%) var(--y,50%), rgba(255,255,255,0.35), rgba(255,255,255,0) 40%);
+  background-repeat: no-repeat;
+  background-size: 0% 0%;
+  animation: cvRipple 450ms ease-out;
+}
+
+@keyframes cvRipple {
+  0% { background-size: 0% 0%; }
+  100% { background-size: 260% 260%; }
+}
+
+@media (max-width: 768px) {
+  .cv-actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+/* Coding orbit around the CV buttons */
+/* Per-button orbits */
+.cv-actions .btn-orbit {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.cv-actions .btn-orbit .oi {
+  position: absolute;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.8);
+  filter: drop-shadow(0 2px 6px rgba(0,0,0,0.25));
+  opacity: 0.95;
+}
+
+.App.light .cv-actions .btn-orbit .oi { color: rgba(38,38,38,0.85); filter: none; }
+
+/* Bounce paths within button bounds */
+.cv-actions .primary .btn-orbit .a1 { top: 10%; left: 10%; animation: bounceX 3.2s linear infinite alternate, bounceY 2.4s ease-in-out infinite alternate; }
+.cv-actions .primary .btn-orbit .a2 { top: 15%; left: 70%; animation: bounceX 2.6s linear infinite alternate-reverse, bounceY 3.1s ease-in-out infinite alternate; }
+.cv-actions .primary .btn-orbit .a3 { top: 60%; left: 20%; animation: bounceX 3.8s linear infinite alternate, bounceY 2.8s ease-in-out infinite alternate-reverse; }
+
+.cv-actions .secondary .btn-orbit .b1 { top: 18%; left: 18%; animation: bounceX 3.0s linear infinite alternate, bounceY 2.2s ease-in-out infinite alternate-reverse; }
+.cv-actions .secondary .btn-orbit .b2 { top: 55%; left: 65%; animation: bounceX 2.7s linear infinite alternate-reverse, bounceY 3.3s ease-in-out infinite alternate; }
+.cv-actions .secondary .btn-orbit .b3 { top: 40%; left: 12%; animation: bounceX 3.5s linear infinite alternate, bounceY 2.9s ease-in-out infinite alternate; }
+
+@keyframes bounceX {
+  0% { left: 8%; }
+  100% { left: calc(100% - 1.2rem - 8%); }
+}
+
+@keyframes bounceY {
+  0% { top: 8%; }
+  100% { top: calc(100% - 1.2rem - 8%); }
+}
+
+@keyframes orbitCW {
+  0%   { transform: rotate(0deg) translateX(110px) rotate(0deg); }
+  50%  { transform: rotate(180deg) translateX(110px) rotate(-180deg); }
+  100% { transform: rotate(360deg) translateX(110px) rotate(-360deg); }
+}
+
+@keyframes orbitCCW {
+  0%   { transform: rotate(0deg) translateX(110px) rotate(0deg); }
+  50%  { transform: rotate(-180deg) translateX(110px) rotate(180deg); }
+  100% { transform: rotate(-360deg) translateX(110px) rotate(360deg); }
+}
+
+/* Make sure buttons sit above orbit */
+.cv-actions .cta-button { position: relative; z-index: 1; }
+
+@media (max-width: 768px) {
+  @keyframes bounceX {
+    0% { left: 6%; }
+    100% { left: calc(100% - 1.1rem - 6%); }
+  }
+  @keyframes bounceY {
+    0% { top: 6%; }
+    100% { top: calc(100% - 1.1rem - 6%); }
+  }
+}
+
 
 
 /* About Section */
